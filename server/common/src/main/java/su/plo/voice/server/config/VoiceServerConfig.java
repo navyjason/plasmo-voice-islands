@@ -254,7 +254,7 @@ public final class VoiceServerConfig implements ServerConfig {
             private List<Integer> distances = Arrays.asList(8, 16, 32);
 
             @ConfigField
-            private int defaultDistance = 16;
+            private int defaultDistance = 32;
 
             @NoArgsConstructor
             public static class DistancesSorter implements Function<List<Long>, List<Integer>> {

@@ -23,6 +23,7 @@ import su.plo.voice.api.client.config.OverlappingSourceTypes;
 import su.plo.voice.api.client.config.overlay.OverlayPosition;
 import su.plo.voice.api.client.config.overlay.OverlaySourceState;
 import su.plo.voice.api.client.config.overlay.OverlayStyle;
+import su.plo.voice.api.util.AudioUtil;
 import su.plo.voice.client.config.capture.ConfigClientActivation;
 import su.plo.voice.client.config.hotkey.ConfigHotkeys;
 import su.plo.voice.proto.data.audio.capture.Activation;
@@ -40,6 +41,8 @@ import java.util.concurrent.ExecutorService;
 @Config
 @Data
 public final class VoiceClientConfig implements ClientConfig {
+
+    public static final float MAX_VOLUME = 5F;
 
     private static final TomlConfiguration toml = ConfigurationProvider.getProvider(TomlConfiguration.class);
 
@@ -259,7 +262,7 @@ public final class VoiceClientConfig implements ClientConfig {
         private BooleanConfigEntry microphoneDisabled = new BooleanConfigEntry(false);
 
         @ConfigField
-        private DoubleConfigEntry activationThreshold = new DoubleConfigEntry(-30D, -60D, 0);
+        private DoubleConfigEntry activationThreshold = new DoubleConfigEntry(-30D, AudioUtil.MIN_ACTIVATION_DB, 0);
 
         @ConfigField
         private ConfigEntry<String> inputDevice = new ConfigEntry<>("");
@@ -281,13 +284,13 @@ public final class VoiceClientConfig implements ClientConfig {
         );
 
         @ConfigField
-        private DoubleConfigEntry microphoneVolume = new DoubleConfigEntry(1D, 0D, 2D);
+        private DoubleConfigEntry microphoneVolume = new DoubleConfigEntry(1D, 0D, MAX_VOLUME);
 
         @ConfigField
         private BooleanConfigEntry noiseSuppression = new BooleanConfigEntry(false);
 
         @ConfigField
-        private DoubleConfigEntry volume = new DoubleConfigEntry(1D, 0D, 2D);
+        private DoubleConfigEntry volume = new DoubleConfigEntry(1D, 0D, MAX_VOLUME);
 
         @ConfigField
         private BooleanConfigEntry compressorLimiter = new BooleanConfigEntry(true);
@@ -330,7 +333,7 @@ public final class VoiceClientConfig implements ClientConfig {
             public synchronized @NotNull DoubleConfigEntry getVolume(@NotNull String lineName) {
                 return volumeByLineName.computeIfAbsent(
                         lineName,
-                        (c) -> new DoubleConfigEntry(1D, 0D, 2D)
+                        (c) -> new DoubleConfigEntry(1D, 0D, MAX_VOLUME)
                 );
             }
 

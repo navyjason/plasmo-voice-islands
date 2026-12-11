@@ -1,4 +1,12 @@
-[![Latest release](https://img.shields.io/github/release/plasmoapp/plasmo-voice.svg)](https://github.com/plasmoapp/plasmo-voice/releases/latest)
+# Plasmo Voice for DuSMP Islands
+
+This fork tracks Plasmo Voice 2.2.0 for Minecraft 1.21.1 on NeoForge. Voice activation can be set as low as −80 dB. Microphone, master, source line and individual player volumes go up to 500%. A fresh backend configuration selects 32 blocks for proximity. Existing player preferences and explicit backend settings take precedence.
+
+Install the Islands jar in the client profile and the Islands backend, replacing the stock Plasmo Voice mod. It uses the original `plasmovoice` mod ID, addon API and voice protocol so the existing Velocity proxy and Groups addon can serve calls.
+
+[Islands releases](https://github.com/navyjason/plasmo-voice-islands/releases) · [Upstream Plasmo Voice](https://github.com/plasmoapp/plasmo-voice)
+
+[![Latest upstream release](https://img.shields.io/github/release/plasmoapp/plasmo-voice.svg)](https://github.com/plasmoapp/plasmo-voice/releases/latest)
 [![Discord](http://img.shields.io/discord/833693644501286993?label=Discord&style=flat&logo=discord)](https://discord.gg/uueEqzwCJJ)
 
 <div align="center">

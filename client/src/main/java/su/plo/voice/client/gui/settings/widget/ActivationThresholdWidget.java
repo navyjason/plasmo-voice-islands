@@ -102,7 +102,7 @@ public final class ActivationThresholdWidget extends AbstractSlider implements U
 
     @Override
     protected double minStep() {
-        return 1.0 / 60.0;
+        return 1.0 / (entry.getMax() - entry.getMin());
     }
 
     @Override

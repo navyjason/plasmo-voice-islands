@@ -50,7 +50,7 @@ public final class ClientLoopbackSource implements LoopbackSource {
         source.setCloseTimeoutMs(0L);
 
         device.runInContextBlocking(() -> {
-            source.setFloat(0x100E, 4F); // AL_MAX_GAIN
+            source.setFloat(0x100E, VoiceClientConfig.MAX_VOLUME); // AL_MAX_GAIN
             if (relative) source.setInt(0x202, 1); // AL_SOURCE_RELATIVE
 
             source.play();
@@ -87,7 +87,7 @@ public final class ClientLoopbackSource implements LoopbackSource {
             volume *= volumeEntry.value().floatValue();
         }
 
-        if (config.getAdvanced().getExponentialVolumeSlider().value()) {
+        if (volume < 1F && config.getAdvanced().getExponentialVolumeSlider().value()) {
             volume = (float) Math.pow(volume, 3);
         }
 

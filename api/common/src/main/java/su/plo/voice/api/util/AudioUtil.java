@@ -5,6 +5,8 @@ package su.plo.voice.api.util;
  */
 public final class AudioUtil {
 
+    public static final double MIN_ACTIVATION_DB = -80D;
+
     /**
      * Converts an array of bytes to an array of shorts.
      *
@@ -221,7 +223,7 @@ public final class AudioUtil {
      * @return The converted double value.
      */
     public static double audioLevelToDoubleRange(double audioLevel) {
-        return 1D - (Math.max(-60D, audioLevel) / -60D);
+        return 1D - (Math.max(MIN_ACTIVATION_DB, audioLevel) / MIN_ACTIVATION_DB);
     }
 
 
@@ -232,7 +234,7 @@ public final class AudioUtil {
      * @return The converted audio level.
      */
     public static double doubleRangeToAudioLevel(double value) {
-        return Math.round((1D - value) * -60D);
+        return Math.round((1D - value) * MIN_ACTIVATION_DB);
     }
 
     /**

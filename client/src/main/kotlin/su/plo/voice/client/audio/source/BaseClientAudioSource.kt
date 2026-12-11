@@ -595,7 +595,7 @@ abstract class BaseClientAudioSource<T>(
         val source = device.createSource(isStereo(sourceInfo), AlSourceParams.DEFAULT)
 
         device.runInContext {
-            source.setFloat(0x100E, 4f) // AL_MAX_GAIN
+            source.setFloat(0x100E, VoiceClientConfig.MAX_VOLUME) // AL_MAX_GAIN
             source.setInt(AL10.AL_DISTANCE_MODEL, AL10.AL_NONE)
             source.play()
         }

@@ -254,6 +254,7 @@ public final class su/plo/voice/api/logging/DebugLogger : su/plo/slib/api/loggin
 }
 
 public final class su/plo/voice/api/util/AudioUtil {
+	public static final field MIN_ACTIVATION_DB D
 	public static fun audioLevelToDoubleRange (D)D
 	public static fun bytesToShort (BB)S
 	public static fun bytesToShorts ([B)[S

@@ -76,7 +76,7 @@ interface ClientConfig {
              *
              * Shorthand for [setVolume] with the `"source_<playerId>"` line name.
              *
-             * @param volume in range `0.0..2.0`, where `1.0` is the original volume.
+             * @param volume in range `0.0..5.0`, where `1.0` is the original volume.
              */
             fun setPlayerVolume(playerId: UUID, volume: Double)
 
@@ -106,7 +106,7 @@ interface ClientConfig {
             /**
              * Sets the volume for the given line.
              *
-             * @param volume in range `0.0..2.0`, where `1.0` is the original volume.
+             * @param volume in range `0.0..5.0`, where `1.0` is the original volume.
              */
             fun setVolume(lineName: String, volume: Double)
 

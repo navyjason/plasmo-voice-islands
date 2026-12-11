@@ -90,10 +90,10 @@ public final class MicrophoneTestController {
         } else if (System.currentTimeMillis() - lastUpdate > 1000L) {
             this.highestDB = microphoneDB;
         }
-        double value = 1 - (microphoneDB / -60);
+        double value = AudioUtil.audioLevelToDoubleRange(microphoneDB);
 
-        if (microphoneDB > -60 && value > microphoneValue) {
-            this.microphoneValue = AudioUtil.audioLevelToDoubleRange(microphoneDB);
+        if (value > microphoneValue) {
+            this.microphoneValue = value;
         }
 
         if (source != null) {
